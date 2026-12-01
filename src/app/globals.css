@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* 品牌色 · 折叠 V 飞书式配色 */
+  --brand-blue: #3370ff;
+  --brand-teal: #00d6b9;
+  --brand-deep: #133c9a;
+  --brand-ink: #1f2329;
+
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: var(--brand-ink);
+  --card: #ffffff;
+  --card-foreground: var(--brand-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--brand-ink);
+  --primary: var(--brand-blue);
+  --primary-foreground: #ffffff;
+  --secondary: #e8e8ed;
+  --secondary-foreground: var(--brand-ink);
+  --muted: #f5f5f7;
+  --muted-foreground: #6e6e73;
+  --accent: #e1eaff;
+  --accent-foreground: #245bdb;
+  --destructive: #f54a45;
+  --border: #d2d2d7;
+  --input: #d2d2d7;
+  --ring: var(--brand-blue);
+}
+
+.dark {
+  --background: var(--brand-ink);
+  --foreground: #f5f6f7;
+  --card: #2b2f36;
+  --card-foreground: #f5f6f7;
+  --popover: #2b2f36;
+  --popover-foreground: #f5f6f7;
+  --primary: #4c88ff;
+  --primary-foreground: #ffffff;
+  --secondary: #373c43;
+  --secondary-foreground: #f5f6f7;
+  --muted: #373c43;
+  --muted-foreground: #a6abb3;
+  --accent: rgb(51 112 255 / 0.18);
+  --accent-foreground: #7fa6ff;
+  --destructive: #f76964;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #4c88ff;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC",
+    "Helvetica Neue", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-teal: var(--brand-teal);
+  --color-deep: var(--brand-deep);
+  --color-ink: var(--brand-ink);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-[17px] leading-[1.47] text-foreground;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern";
+  }
+}
+
+@utility container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 71.25rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility hero-glow {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(51 112 255 / 0.4), transparent 60%),
+    radial-gradient(40rem 24rem at 0% 110%, rgb(0 214 185 / 0.22), transparent 60%);
+}
+
+@utility hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(90deg, var(--brand-blue), var(--brand-teal));
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-gradient {
+  background-image:
+    radial-gradient(30rem 16rem at 100% 0%, rgb(0 214 185 / 0.35), transparent 70%),
+    linear-gradient(120deg, var(--brand-blue), var(--brand-deep));
+}
+
+/* 苹果风格排版 */
+@utility headline-hero {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.5rem, 6vw + 1rem, 5rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+@utility headline {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: clamp(2rem, 4vw + 0.75rem, 3.5rem);
+  line-height: 1.07;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility headline-sm {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+@utility subhead {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.1875rem, 1vw + 0.9rem, 1.75rem);
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+@utility eyebrow {
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  font-weight: 600;
+}

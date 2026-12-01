@@ -1,0 +1,45 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { defaultLocale, hasLocale } from "@/i18n/config";
+import { detectLocale, isBot } from "@/i18n/detect";
+
+/**
+ * 语言路由（详见 docs/i18n.md）：
+ * - /en/...  英文，直接放行（明确指定了语言的网址不做检测）
+ * - /zh/...  重定向到无前缀地址（中文为默认语言，规范 URL 不带前缀）
+ * - 其余路径  按「手动选择 > 浏览器语言 > IP 所在地 > 默认中文」决定：
+ *            中文 → 内部重写到 /zh/...；英文 → 重定向到 /en/...
+ *            搜索引擎爬虫不跳转，始终看到中文页
+ */
+export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const seg = pathname.split("/")[1] ?? "";
+
+  if (hasLocale(seg)) {
+    if (seg !== defaultLocale) return;
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(seg.length + 1) || "/";
+    return NextResponse.redirect(url);
+  }
+
+  const locale = isBot(request.headers.get("user-agent"))
+    ? defaultLocale
+    : detectLocale(request).locale;
+
+  const url = request.nextUrl.clone();
+  if (locale !== defaultLocale) {
+    url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+    const res = NextResponse.redirect(url);
+    // 跳转结果因人而异，禁止 CDN / 浏览器缓存
+    res.headers.set("Cache-Control", "private, no-store");
+    res.headers.set("Vary", "Cookie, Accept-Language");
+    return res;
+  }
+
+  url.pathname = `/${defaultLocale}${pathname}`;
+  return NextResponse.rewrite(url);
+}
+
+export const config = {
+  // 跳过 Next 内部资源、API 与带扩展名的静态文件（图片、svg、favicon 等）
+  matcher: ["/((?!_next|api|.*\\..*).*)"],
+};
