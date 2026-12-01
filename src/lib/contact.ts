@@ -7,6 +7,6 @@ function d(b64: string) {
   return atob(b64);
 }
 
-export function resolveSupportEmail() {
-  return `${d("c3VwcG9ydA==")}@${d("dmlsaW5veC5jb20=")}`;
+export function resolveContactEmail() {
+  return `${d("Y29udGFjdA==")}@${d("dmlsaW5veC5jb20=")}`;
 }

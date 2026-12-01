@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ProtectedEmail } from "@/components/ProtectedContact";
-import { resolveSupportEmail } from "@/lib/contact";
+import { resolveContactEmail } from "@/lib/contact";
 import type { Dictionary } from "@/i18n/dictionaries/zh";
 
 export default function ContactForm({ t }: { t: Dictionary["contactForm"] }) {
@@ -53,7 +53,7 @@ export default function ContactForm({ t }: { t: Dictionary["contactForm"] }) {
                 get("message"),
               ].join("\n");
               // 仅在提交时于浏览器端拼出邮箱，静态 HTML 中无明文
-              const email = resolveSupportEmail();
+              const email = resolveContactEmail();
               window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
               setSubmitted(true);
             }}

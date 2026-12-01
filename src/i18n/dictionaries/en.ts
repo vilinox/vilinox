@@ -3,13 +3,11 @@ import type { Dictionary } from "./zh";
 /** English copy — must match the structure of zh.ts */
 const en: Dictionary = {
   site: {
-    fullName: "Shenzhen Vilinox Technology Co., Ltd.",
     slogan: "Make every device, a little smarter.",
     description: "From chip selection to mass production — one-stop smart hardware solutions.",
-    address:
-      "1902A, Tower B, Fencheng Zhigu Mansion, No. 60 Tiezai Road, Xixiang, Bao'an District, Shenzhen",
+    // Company name / address are SVG assets — do not put plaintext back here
     metaDescription:
-      "Shenzhen Vilinox Technology Co., Ltd. From chip selection to mass production — one-stop smart hardware solutions.",
+      "Vilinox — from chip selection to mass production, one-stop smart hardware solutions.",
   },
 
   nav: {
@@ -127,7 +125,7 @@ const en: Dictionary = {
     eyebrow: "About Vilinox",
     heroTitle: "Great hardware should be simple, and smart.",
     heroDesc:
-      "Shenzhen Vilinox Technology Co., Ltd. specializes in smart hardware solutions. We refine chips, firmware and apps into production-ready solutions, so you can focus on the product itself.",
+      "Vilinox specializes in smart hardware solutions. We refine chips, firmware and apps into production-ready solutions, so you can focus on the product itself.",
     oneStop: "One-Stop Service",
     oneStopLead: "From chip selection and firmware to app design and production ramp-up — ",
     oneStopEmphasis: "one team, end to end.",

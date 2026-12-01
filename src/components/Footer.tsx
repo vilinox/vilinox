@@ -5,7 +5,12 @@ import { getChips } from "@/lib/chips";
 import { getDictionary, localizeHref } from "@/i18n";
 import { getLang } from "@/i18n/server";
 import Logo from "@/components/Logo";
-import { ProtectedEmail, ProtectedPhone } from "@/components/ProtectedContact";
+import {
+  ProtectedAddress,
+  ProtectedCompany,
+  ProtectedEmail,
+  ProtectedPhone,
+} from "@/components/ProtectedContact";
 
 export default async function Footer() {
   const lang = await getLang();
@@ -52,15 +57,18 @@ export default async function Footer() {
           ))}
         </div>
         <div className="flex flex-col gap-2 pt-5 md:flex-row md:items-center md:justify-between">
-          <p>
-            Copyright © {site.copyrightYear} {site.fullName}
-            {lang === "zh" ? "。" : ". "}
-            {footer.rights}
+          <p className="flex flex-wrap items-center gap-x-1.5">
+            <span>Copyright © {site.copyrightYear}</span>
+            <ProtectedCompany lang={lang} variant="footer" alt="" />
+            <span>
+              {lang === "zh" ? "。" : ". "}
+              {footer.rights}
+            </span>
           </p>
-          <p className="flex flex-wrap items-center gap-x-4">
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <ProtectedPhone variant="footer" alt={lang === "zh" ? "电话" : "Phone"} />
             <ProtectedEmail variant="footer" alt={lang === "zh" ? "邮箱" : "Email"} />
-            <span>{site.address}</span>
+            <ProtectedAddress lang={lang} variant="footer" alt={lang === "zh" ? "地址" : "Address"} />
           </p>
         </div>
       </div>

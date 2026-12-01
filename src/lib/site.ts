@@ -2,20 +2,11 @@ import { getDictionary, type Locale } from "@/i18n";
 
 const base = {
   name: "Vilinox",
-  // 邮箱 / 手机号以 SVG 图片展示，见 public/images/contact/
+  // 公司名 / 地址 / 邮箱 / 手机号以 SVG 展示，见 public/images/contact/
   copyrightYear: 2026,
 };
 
 export const getSite = (lang: Locale) => ({ ...base, ...getDictionary(lang).site });
-
-/** 公司工商信息（关于我们页使用） */
-export const company = {
-  nameCn: "深圳维林智创技术有限公司",
-  nameEn: "Shenzhen Vilinox Technology Co., Ltd.",
-  addressCn: "深圳市宝安区西乡街道共乐社区铁仔路60号奋成智谷大厦B座1902A",
-  addressEn:
-    "1902A, 19th Floor, Tower B, Fencheng Zhigu Mansion, No. 60 Tiezai Road, Gongle Community, Xixiang Sub-district, Bao'an District, Shenzhen, Guangdong, 518102, People's Republic of China",
-};
 
 export const getNavItems = (lang: Locale) => {
   const { nav } = getDictionary(lang);
