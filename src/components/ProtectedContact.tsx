@@ -19,16 +19,17 @@ const emailSrc: Record<EmailVariant, string> = {
   form: "/images/contact/email-primary.svg",
 };
 
+/** 与 public/images/contact 中 SVG 的 width/height 一致（内部已按 3x 描边） */
 const phoneSize: Record<PhoneVariant, Size> = {
-  footer: { width: 84, height: 19 },
-  about: { width: 144, height: 30 },
-  form: { width: 84, height: 19 },
+  footer: { width: 106, height: 25 },
+  about: { width: 146, height: 33 },
+  form: { width: 106, height: 25 },
 };
 
 const emailSize: Record<EmailVariant, Size> = {
-  footer: { width: 114, height: 19 },
-  about: { width: 196, height: 30 },
-  form: { width: 132, height: 21 },
+  footer: { width: 144, height: 25 },
+  about: { width: 199, height: 33 },
+  form: { width: 144, height: 25 },
 };
 
 const companySrc: Record<Locale, Record<TextVariant, string>> = {
@@ -46,14 +47,14 @@ const companySrc: Record<Locale, Record<TextVariant, string>> = {
 
 const companySize: Record<Locale, Record<TextVariant, Size>> = {
   zh: {
-    about: { width: 256, height: 30 },
-    aboutSub: { width: 172, height: 21 },
-    footer: { width: 148, height: 19 },
+    about: { width: 258, height: 33 },
+    aboutSub: { width: 174, height: 24 },
+    footer: { width: 162, height: 23 },
   },
   en: {
-    about: { width: 365, height: 30 },
-    aboutSub: { width: 245, height: 21 },
-    footer: { width: 210, height: 19 },
+    about: { width: 368, height: 33 },
+    aboutSub: { width: 247, height: 24 },
+    footer: { width: 230, height: 23 },
   },
 };
 
@@ -72,14 +73,14 @@ const addressSrc: Record<Locale, Record<TextVariant, string>> = {
 
 const addressSize: Record<Locale, Record<TextVariant, Size>> = {
   zh: {
-    about: { width: 411, height: 56 },
-    aboutSub: { width: 419, height: 39 },
-    footer: { width: 359, height: 34 },
+    about: { width: 435, height: 60 },
+    aboutSub: { width: 432, height: 24 },
+    footer: { width: 383, height: 39 },
   },
   en: {
-    about: { width: 412, height: 135 },
-    aboutSub: { width: 389, height: 74 },
-    footer: { width: 334, height: 64 },
+    about: { width: 426, height: 140 },
+    aboutSub: { width: 433, height: 60 },
+    footer: { width: 364, height: 73 },
   },
 };
 
@@ -102,19 +103,17 @@ function ContactImg({
       alt={alt}
       width={size.width}
       height={size.height}
-      className={cn("inline-block max-w-full h-auto align-middle", className)}
+      className={cn(
+        "inline-block max-w-full h-auto w-auto align-middle [image-rendering:-webkit-optimize-contrast]",
+        className,
+      )}
       draggable={false}
       decoding="async"
     />
   );
 }
 
-/** 页脚随正文字号缩放；关于页 / 表单用 SVG 固有尺寸（与公司名一致约 21px） */
-function phoneEmailClass(variant: PhoneVariant, className?: string) {
-  return cn(variant === "footer" ? "h-[1.05em] w-auto" : "h-auto w-auto", className);
-}
-
-/** 电话：路径描边 SVG */
+/** 电话：路径描边 SVG（3x 描边，显示尺寸见 phoneSize） */
 export function ProtectedPhone({
   className,
   alt = "",
@@ -124,13 +123,13 @@ export function ProtectedPhone({
     <ContactImg
       src={phoneSrc[variant]}
       size={phoneSize[variant]}
-      className={phoneEmailClass(variant, className)}
+      className={className}
       alt={alt}
     />
   );
 }
 
-/** 邮箱：路径描边 SVG（contact@…） */
+/** 邮箱：路径描边 SVG */
 export function ProtectedEmail({
   className,
   alt = "",
@@ -140,7 +139,7 @@ export function ProtectedEmail({
     <ContactImg
       src={emailSrc[variant]}
       size={emailSize[variant]}
-      className={phoneEmailClass(variant, className)}
+      className={className}
       alt={alt}
     />
   );
