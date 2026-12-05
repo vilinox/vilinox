@@ -1,10 +1,12 @@
 /** 中文文案（同时作为字典类型的基准，en.ts 需与之结构一致） */
 const zh = {
   site: {
+    fullName: "深圳维林智创技术有限公司",
     slogan: "让每一件硬件，都更聪明。",
     description: "从芯片选型到量产交付，一站式智能硬件解决方案。",
-    // 公司名 / 地址已改为 SVG 展示，勿在文案中回填明文
-    metaDescription: "Vilinox 官网。从芯片选型到量产交付，一站式智能硬件解决方案。",
+    address: "深圳市宝安区西乡街道共乐社区铁仔路60号奋成智谷大厦B座1902A",
+    metaDescription:
+      "深圳维林智创技术有限公司官网。从芯片选型到量产交付，一站式智能硬件解决方案。",
   },
 
   nav: {
@@ -47,6 +49,7 @@ const zh = {
     products: "产品",
     about: "了解 Vilinox",
     rights: "保留所有权利。",
+    icpLabel: "备案号",
   },
 
   cta: {

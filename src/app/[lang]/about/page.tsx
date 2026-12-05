@@ -14,12 +14,8 @@ import {
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
-import {
-  ProtectedAddress,
-  ProtectedCompany,
-  ProtectedEmail,
-  ProtectedPhone,
-} from "@/components/ProtectedContact";
+import { ProtectedEmail, ProtectedPhone } from "@/components/ProtectedContact";
+import { company } from "@/lib/site";
 import { getDictionary, hasLocale } from "@/i18n";
 import { getLang } from "@/i18n/server";
 
@@ -39,23 +35,22 @@ export default async function AboutPage() {
   const stages = t.stages.map((st, i) => ({ ...st, icon: stageIcons[i] }));
   const values = t.values.map((v, i) => ({ ...v, icon: valueIcons[i] }));
 
-  // 中文页：中文为主、英文为辅；英文页反之（副文案语言对调）
-  const primaryLang = lang;
-  const secondaryLang = lang === "zh" ? "en" : "zh";
+  // 中文页：中文为主、英文为辅；英文页反之
+  const zh = lang === "zh";
   const contacts: {
     label: string;
     value: ReactNode;
-    sub?: ReactNode;
+    sub?: string;
   }[] = [
     {
       label: t.labelCompany,
-      value: <ProtectedCompany lang={primaryLang} variant="about" alt="" />,
-      sub: <ProtectedCompany lang={secondaryLang} variant="aboutSub" alt="" />,
+      value: zh ? company.nameCn : company.nameEn,
+      sub: zh ? company.nameEn : company.nameCn,
     },
     {
       label: t.labelAddress,
-      value: <ProtectedAddress lang={primaryLang} variant="about" alt="" />,
-      sub: <ProtectedAddress lang={secondaryLang} variant="aboutSub" alt="" />,
+      value: zh ? company.addressCn : company.addressEn,
+      sub: zh ? company.addressEn : company.addressCn,
     },
     {
       label: t.labelPhone,
@@ -175,8 +170,14 @@ export default async function AboutPage() {
               {contacts.map((c) => (
                 <div key={c.label}>
                   <dt className="text-sm text-muted-foreground">{c.label}</dt>
-                  <dd className="mt-1">{c.value}</dd>
-                  {c.sub && <dd className="mt-1.5">{c.sub}</dd>}
+                  <dd className="mt-1.5 text-[15px] leading-snug text-foreground">
+                    {c.value}
+                  </dd>
+                  {c.sub && (
+                    <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                      {c.sub}
+                    </dd>
+                  )}
                 </div>
               ))}
             </dl>
