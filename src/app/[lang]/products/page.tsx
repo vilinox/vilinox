@@ -8,6 +8,7 @@ import TextLink from "@/components/TextLink";
 import { getDictionary, hasLocale, localizeHref } from "@/i18n";
 import { getLang } from "@/i18n/server";
 import { getChips, type Chip } from "@/lib/chips";
+import { localeAlternates } from "@/lib/seo";
 import { getSolutions } from "@/lib/solutions";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +16,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products">
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang).productsPage;
-  return { title: t.title, description: t.metaDescription };
+  return {
+    title: t.title,
+    description: t.metaDescription,
+    alternates: localeAlternates(lang, "/products"),
+  };
 }
 
 export default async function ProductsPage() {

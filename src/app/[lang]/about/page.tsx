@@ -15,13 +15,18 @@ import {
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 import { ProtectedEmail, ProtectedPhone } from "@/components/ProtectedContact";
+import { localeAlternates } from "@/lib/seo";
 import { company } from "@/lib/site";
 import { getDictionary, hasLocale } from "@/i18n";
 import { getLang } from "@/i18n/server";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: getDictionary(lang).aboutPage.title } : {};
+  if (!hasLocale(lang)) return {};
+  return {
+    title: getDictionary(lang).aboutPage.title,
+    alternates: localeAlternates(lang, "/about"),
+  };
 }
 
 // 一站式服务的四个环节 / 价值观 的图标（文案见字典，按顺序对应）

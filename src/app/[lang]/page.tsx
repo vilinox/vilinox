@@ -1,12 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CtaSection from "@/components/CtaSection";
 import ChipVisual from "@/components/ChipVisual";
 import TextLink from "@/components/TextLink";
 import { Button } from "@/components/ui/button";
-import { getDictionary, localizeHref } from "@/i18n";
+import { getDictionary, hasLocale, localizeHref } from "@/i18n";
 import { getLang } from "@/i18n/server";
 import { getChips } from "@/lib/chips";
+import { localeAlternates } from "@/lib/seo";
 import { getSite } from "@/lib/site";
 import { getSolutions, type Solution } from "@/lib/solutions";
 import { cn } from "@/lib/utils";
@@ -14,6 +16,12 @@ import { cn } from "@/lib/utils";
 const HERO_SRC = "/images/solutions/auto-knob-display-2.jpg";
 // 卡片图避免与首屏大图重复
 const tileImage = (s: Solution) => s.images.find((img) => img.src !== HERO_SRC) ?? s.images[0];
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  return { alternates: localeAlternates(lang, "/") };
+}
 
 export default async function Home() {
   const lang = await getLang();

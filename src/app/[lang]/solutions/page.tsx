@@ -5,12 +5,17 @@ import ImageGallery from "@/components/ImageGallery";
 import TextLink from "@/components/TextLink";
 import { getDictionary, hasLocale, localizeHref } from "@/i18n";
 import { getLang } from "@/i18n/server";
+import { localeAlternates } from "@/lib/seo";
 import { getSolutions } from "@/lib/solutions";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/solutions">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: getDictionary(lang).solutionsPage.title } : {};
+  if (!hasLocale(lang)) return {};
+  return {
+    title: getDictionary(lang).solutionsPage.title,
+    alternates: localeAlternates(lang, "/solutions"),
+  };
 }
 
 export default async function SolutionsPage() {
