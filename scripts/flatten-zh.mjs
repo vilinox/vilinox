@@ -25,7 +25,14 @@ if (!existsSync(zhDir)) {
 }
 
 /** 只把中文页面落到无前缀路径；勿复制 zh 下的 __next.* 等内部产物到 out 根目录 */
-const FLATTEN_FROM_ZH = new Set(["index.html", "index.txt", "about", "products", "solutions"]);
+const FLATTEN_FROM_ZH = new Set([
+  "index.html",
+  "index.txt",
+  "about",
+  "products",
+  "solutions",
+  "download",
+]);
 
 for (const name of readdirSync(zhDir)) {
   if (!FLATTEN_FROM_ZH.has(name)) continue;

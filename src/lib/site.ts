@@ -26,6 +26,7 @@ export const getNavItems = (lang: Locale) => {
     { href: "/", label: nav.home },
     { href: "/solutions", label: nav.solutions },
     { href: "/products", label: nav.products },
+    { href: "/download", label: nav.download },
     { href: "/about", label: nav.about },
   ];
 };

@@ -63,6 +63,7 @@ export function getMenu(lang: Locale): MenuItem[] {
         },
       ],
     },
+    { href: "/download", label: nav.download },
     {
       href: "/about",
       label: nav.about,
@@ -79,6 +80,7 @@ export function getMenu(lang: Locale): MenuItem[] {
         {
           title: m.contactInfo,
           links: [
+            { href: "/download", label: nav.download },
             { href: "/about#contact", label: m.message },
             { href: "/about#contact", label: m.business },
           ],

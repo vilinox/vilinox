@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site-url";
 /** 静态导出必须强制静态，否则 next build 会失败 */
 export const dynamic = "force-static";
 
-const paths = ["/", "/about", "/products", "/solutions"] as const;
+const paths = ["/", "/about", "/products", "/solutions", "/download"] as const;
 
 function withTrailingSlash(path: string) {
   if (path === "/") return `${SITE_URL}/`;

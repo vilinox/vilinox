@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import AppDownloadSection from "@/components/AppDownloadSection";
 import CtaSection from "@/components/CtaSection";
 import ChipVisual from "@/components/ChipVisual";
 import TextLink from "@/components/TextLink";
@@ -195,6 +196,8 @@ sizes={wide ? "(min-width: 1440px) 1440px, 100vw" : "(min-width: 768px) 50vw, 10
           ))}
         </ol>
       </section>
+
+      <AppDownloadSection compact />
 
       <CtaSection />
     </>
