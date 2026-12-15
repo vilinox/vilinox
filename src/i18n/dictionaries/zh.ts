@@ -49,27 +49,42 @@ const zh = {
     solutions: "解决方案",
     products: "产品",
     about: "了解 Vilinox",
-    download: "下载 VTag",
+    download: "下载应用",
     rights: "保留所有权利。",
     icpLabel: "备案号",
   },
 
   appDownload: {
-    eyebrow: "VTag",
-    title: "下载 VTag",
-    description: "手机可直接点按钮安装；电脑端可扫码，或点击按钮打开下载页。",
+    pageTitle: "下载应用",
+    pageEyebrow: "Apps",
+    pageHeroTitle: "VTag 与 V Ink，随时下载。",
+    pageHeroDesc:
+      "海外版 iOS 与 Android APK 现已开放。国内应用商店上架备案进行中。",
     iosTitle: "iOS 海外版",
     iosSubtitle: "App Store（国际区）",
     iosCta: "前往 App Store",
     androidTitle: "Android APK",
     androidSubtitle: "直接下载安装包",
     androidCta: "下载 APK",
-    qrAlt: "VTag {platform} 下载二维码",
     mobileQrHint: "也可截图后用另一台手机扫码",
-    note: "国内应用商店上架所需备案正在办理中，上线后将同步更新。当前可使用海外版 iOS 或 Android APK。",
-    pageTitle: "下载 VTag",
-    pageHeroTitle: "VTag，随时下载。",
-    pageHeroDesc: "海外版 iOS 与 Android APK 现已开放。国内应用商店上架备案进行中。",
+    privacyLink: "查看隐私政策",
+    apps: {
+      vtag: {
+        eyebrow: "VTag",
+        title: "下载 VTag",
+        description: "手机可直接点按钮安装；电脑端可扫码，或点击按钮打开下载页。",
+        qrAlt: "VTag {platform} 下载二维码",
+        note: "国内应用商店上架所需备案正在办理中，上线后将同步更新。当前可使用海外版 iOS 或 Android APK。",
+      },
+      vink: {
+        eyebrow: "V Ink",
+        title: "下载 V Ink",
+        description:
+          "墨水屏工牌配套 App。手机可直接点按钮安装；电脑端可扫码，或点击按钮打开下载页。",
+        qrAlt: "V Ink {platform} 下载二维码",
+        note: "国内应用商店上架所需备案正在办理中，上线后将同步更新。当前可使用海外版 iOS 或 Android APK。",
+      },
+    },
   },
 
   cta: {

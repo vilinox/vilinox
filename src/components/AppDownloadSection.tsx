@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getDictionary } from "@/i18n";
 import { getLang } from "@/i18n/server";
-import { vtagDownloads } from "@/lib/app-download";
+import { appDownloads, type AppId } from "@/lib/app-download";
 import { cn } from "@/lib/utils";
 
 function AppleGlyph({ className }: { className?: string }) {
@@ -21,25 +21,31 @@ function AndroidGlyph({ className }: { className?: string }) {
 }
 
 type Props = {
+  app: AppId;
   /** 首页嵌入时可去掉过大留白 */
   compact?: boolean;
-  /** 独立下载页已有 PageHero 时可隐藏本区标题 */
+  /** 独立下载页已有总标题时可隐藏本区大标题 */
   showIntro?: boolean;
   className?: string;
 };
 
 export default async function AppDownloadSection({
+  app,
   compact = false,
   showIntro = true,
   className,
 }: Props) {
   const lang = await getLang();
   const { appDownload: t } = getDictionary(lang);
+  const meta = t.apps[app];
+  const downloads = appDownloads[app];
+  const headingId = `${app}-download-heading`;
+
   const platforms = [
     {
       key: "ios" as const,
-      href: vtagDownloads.ios.href,
-      qr: vtagDownloads.ios.qr,
+      href: downloads.ios.href,
+      qr: downloads.ios.qr,
       title: t.iosTitle,
       subtitle: t.iosSubtitle,
       cta: t.iosCta,
@@ -47,8 +53,8 @@ export default async function AppDownloadSection({
     },
     {
       key: "android" as const,
-      href: vtagDownloads.android.href,
-      qr: vtagDownloads.android.qr,
+      href: downloads.android.href,
+      qr: downloads.android.qr,
       title: t.androidTitle,
       subtitle: t.androidSubtitle,
       cta: t.androidCta,
@@ -58,29 +64,29 @@ export default async function AppDownloadSection({
 
   return (
     <section
-      id="download"
-      className={cn("scroll-mt-12 bg-muted", className)}
-      aria-labelledby="vtag-download-heading"
+      id={downloads.anchor}
+      className={cn("scroll-mt-16 bg-muted", className)}
+      aria-labelledby={headingId}
     >
       <div
         className={cn(
           "container-x text-center",
-          compact ? "py-14 md:py-24" : "py-14 md:py-24",
+          compact ? "py-12 md:py-20" : "py-14 md:py-24",
         )}
       >
         {showIntro ? (
           <>
-            <p className="eyebrow text-primary">{t.eyebrow}</p>
-            <h2 id="vtag-download-heading" className="headline mt-3">
-              {t.title}
+            <p className="eyebrow text-primary">{meta.eyebrow}</p>
+            <h2 id={headingId} className="headline mt-3">
+              {meta.title}
             </h2>
             <p className="subhead mx-auto mt-5 max-w-2xl text-muted-foreground">
-              {t.description}
+              {meta.description}
             </p>
           </>
         ) : (
-          <h2 id="vtag-download-heading" className="sr-only">
-            {t.title}
+          <h2 id={headingId} className="sr-only">
+            {meta.title}
           </h2>
         )}
 
@@ -95,11 +101,10 @@ export default async function AppDownloadSection({
               key={key}
               className="flex flex-col rounded-[24px] bg-background px-5 py-6 text-foreground shadow-sm ring-1 ring-black/[0.04] sm:rounded-[28px] sm:px-6 sm:py-8 md:px-8 md:py-10"
             >
-              {/* 桌面：二维码为主，方便对面扫码 */}
               <div className="mx-auto hidden w-[10rem] overflow-hidden rounded-2xl bg-white p-3 ring-1 ring-border/70 sm:block md:w-[10.5rem]">
                 <Image
                   src={qr}
-                  alt={t.qrAlt.replace("{platform}", title)}
+                  alt={meta.qrAlt.replace("{platform}", title)}
                   width={960}
                   height={960}
                   className="h-auto w-full"
@@ -113,7 +118,6 @@ export default async function AppDownloadSection({
                 </div>
                 <p className="mt-1.5 text-[13px] leading-5 text-muted-foreground">{subtitle}</p>
 
-                {/* 手机：大按钮可直接点；桌面同样可点 */}
                 <a
                   href={href}
                   target="_blank"
@@ -123,11 +127,10 @@ export default async function AppDownloadSection({
                   {cta}
                 </a>
 
-                {/* 手机：补充小二维码，方便转给旁人扫 */}
                 <div className="mt-5 w-[7.25rem] overflow-hidden rounded-xl bg-white p-2 ring-1 ring-border/70 sm:hidden">
                   <Image
                     src={qr}
-                    alt={t.qrAlt.replace("{platform}", title)}
+                    alt={meta.qrAlt.replace("{platform}", title)}
                     width={960}
                     height={960}
                     className="h-auto w-full"
@@ -140,7 +143,18 @@ export default async function AppDownloadSection({
         </div>
 
         <p className="mx-auto mt-8 max-w-xl text-[13px] leading-relaxed text-muted-foreground md:mt-10">
-          {t.note}
+          {meta.note}
+          {downloads.privacyHref ? (
+            <>
+              {" "}
+              <a
+                href={downloads.privacyHref}
+                className="font-medium text-primary underline-offset-2 hover:underline"
+              >
+                {t.privacyLink}
+              </a>
+            </>
+          ) : null}
         </p>
       </div>
     </section>

@@ -24,8 +24,9 @@ export default async function DownloadPage() {
 
   return (
     <>
-      <PageHero eyebrow={t.eyebrow} title={t.pageHeroTitle} description={t.pageHeroDesc} />
-      <AppDownloadSection showIntro={false} />
+      <PageHero eyebrow={t.pageEyebrow} title={t.pageHeroTitle} description={t.pageHeroDesc} />
+      <AppDownloadSection app="vtag" />
+      <AppDownloadSection app="vink" className="border-t border-border/60" />
     </>
   );
 }

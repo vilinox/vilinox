@@ -197,7 +197,8 @@ sizes={wide ? "(min-width: 1440px) 1440px, 100vw" : "(min-width: 768px) 50vw, 10
         </ol>
       </section>
 
-      <AppDownloadSection compact />
+      <AppDownloadSection app="vtag" compact />
+      <AppDownloadSection app="vink" compact className="border-t border-border/60 !pt-0 md:!pt-4" />
 
       <CtaSection />
     </>

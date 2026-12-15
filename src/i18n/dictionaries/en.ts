@@ -52,29 +52,43 @@ const en: Dictionary = {
     solutions: "Solutions",
     products: "Products",
     about: "About Vilinox",
-    download: "Download VTag",
+    download: "Download apps",
     rights: "All rights reserved.",
     icpLabel: "ICP Filing",
   },
 
   appDownload: {
-    eyebrow: "VTag",
-    title: "Download VTag",
-    description:
-      "On your phone, tap a button to install. On desktop, scan a QR code or click through to the download page.",
+    pageTitle: "Download apps",
+    pageEyebrow: "Apps",
+    pageHeroTitle: "Get VTag and V Ink.",
+    pageHeroDesc:
+      "International iOS and Android APK builds are available now. China store listings are in progress.",
     iosTitle: "iOS (International)",
     iosSubtitle: "App Store — global regions",
     iosCta: "Open App Store",
     androidTitle: "Android APK",
     androidSubtitle: "Direct package download",
     androidCta: "Download APK",
-    qrAlt: "VTag {platform} download QR code",
     mobileQrHint: "Or screenshot and scan with another phone",
-    note: "China domestic store listings are pending regulatory filing. For now, use the international iOS build or the Android APK.",
-    pageTitle: "Download VTag",
-    pageHeroTitle: "Get VTag.",
-    pageHeroDesc:
-      "International iOS and Android APK are available now. China store listings are in progress.",
+    privacyLink: "Privacy policy",
+    apps: {
+      vtag: {
+        eyebrow: "VTag",
+        title: "Download VTag",
+        description:
+          "On your phone, tap a button to install. On desktop, scan a QR code or open the download page.",
+        qrAlt: "VTag {platform} download QR code",
+        note: "China domestic store listings are pending regulatory filing. For now, use the international iOS build or the Android APK.",
+      },
+      vink: {
+        eyebrow: "V Ink",
+        title: "Download V Ink",
+        description:
+          "Companion app for Vilinox e-ink badges. Tap to install on your phone, or scan a QR code on desktop.",
+        qrAlt: "V Ink {platform} download QR code",
+        note: "China domestic store listings are pending regulatory filing. For now, use the international iOS build or the Android APK.",
+      },
+    },
   },
 
   cta: {
